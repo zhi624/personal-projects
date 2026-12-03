@@ -1,0 +1,4 @@
+// Auto wrapper for PEAR_TABLE
+#include "PEAR_TABLE.ush"
+#define GEM_RADIUS_MM 3.4028240
+#include "/Project/GemOpticsCore.ush"

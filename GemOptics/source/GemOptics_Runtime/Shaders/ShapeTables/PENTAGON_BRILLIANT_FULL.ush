@@ -1,0 +1,4 @@
+// Auto wrapper for PENTAGON_BRILLIANT
+#include "PENTAGON_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.2655830
+#include "/Project/GemOpticsCore.ush"

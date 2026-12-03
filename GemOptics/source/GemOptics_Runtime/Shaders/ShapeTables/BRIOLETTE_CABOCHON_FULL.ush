@@ -1,0 +1,4 @@
+// Auto wrapper for BRIOLETTE_CABOCHON
+#include "BRIOLETTE_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.7064180
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for OVAL_STEP
+#include "OVAL_STEP.ush"
+#define GEM_RADIUS_MM 3.1544610
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for PEAR_ROSE
+#include "PEAR_ROSE.ush"
+#define GEM_RADIUS_MM 3.3049850
+#include "/Project/GemOpticsCore.ush"

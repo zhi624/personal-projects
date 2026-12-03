@@ -1,0 +1,4 @@
+// Auto wrapper for ASSCHER_ROSE
+#include "ASSCHER_ROSE.ush"
+#define GEM_RADIUS_MM 3.7023960
+#include "/Project/GemOpticsCore.ush"

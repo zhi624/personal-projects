@@ -1,0 +1,4 @@
+// Auto wrapper for KITE_CABOCHON
+#include "KITE_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.1535070
+#include "/Project/GemOpticsCore.ush"

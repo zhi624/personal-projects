@@ -1,0 +1,4 @@
+// Auto wrapper for COIN_TABLE
+#include "COIN_TABLE.ush"
+#define GEM_RADIUS_MM 3.1142280
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for SHIELD_CABOCHON
+#include "SHIELD_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.2947550
+#include "/Project/GemOpticsCore.ush"

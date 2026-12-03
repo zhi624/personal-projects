@@ -1,0 +1,4 @@
+// Round/brilliant wrapper. Keeps the old include path working.
+#include "GemShapePlanes_round.ush"
+#define GEM_RADIUS_MM 3.1276931
+#include "GemOpticsCore.ush"

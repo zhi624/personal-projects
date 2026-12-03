@@ -1,0 +1,4 @@
+// Auto wrapper for KITE_STEP
+#include "KITE_STEP.ush"
+#define GEM_RADIUS_MM 3.1749370
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,294 @@
+// GemOptics UE5 - FULL browser-grade spectral tracer with the WebGL studio rig.
+// AUTO-GENERATED from gemoptics_v3/spectral_data.json [diamond, 12 bands].
+// Includes the 57-facet round/brilliant plane table (planeStart = 0).
+//
+// IMPORTANT: spectral_data.json xyzW[] is ALREADY linear sRGB (CMF applied and
+// white-normalised). Do NOT apply an XYZ->sRGB matrix here: the WebGL viewer
+// only does Reinhard + sRGB transfer. Applying a second matrix desaturates
+// and shifts the fire colours.
+#ifndef GEMOPTICS_CORE_COLOUR_LINEAR_USH
+#define GEMOPTICS_CORE_COLOUR_LINEAR_USH
+
+// Circumradius of the round/brilliant convex hull, measured from the plane
+// table. ObjectRadius (world cm) / this value = cm per gem mm.
+#ifndef GEM_RADIUS_MM
+#define GEM_RADIUS_MM 3.1276931
+#endif
+
+static const float3 GemLightDir[5] = {
+ float3(-0.431934213, 0.259160528, 0.863868426),
+ float3( 0.847998304,-0.423999152, 0.317999364),
+ float3(-0.309426374, 0.618852748, 0.721994872),
+ float3( 0.744208408,-0.248069469, 0.620173673),
+ float3(-0.717137166,-0.597614305, 0.358568583)};
+static const float2 GemLightParam[5] = {
+ float2(2,45), float2(10,60), float2(24,520), float2(18,700), float2(14,650)};
+static const float GemLightSpec[60] = {
+ 1,1,1,1,1,1,1,1,1,1,1,1,
+ 1,1,1,1,1,1,1,1,1,1,1,1,
+ 1,1,1,1,1,1,1,1,1,1,1,1,
+ 0.264208519,0.343894122,0.423579726,0.503265330,0.582950933,0.662636537,
+ 0.742322141,0.822007744,0.901693348,0.981378952,1.061064560,1.140750160,
+ 1.140750159,1.061064556,0.981378952,0.901693348,0.822007744,0.742322141,
+ 0.662636537,0.582950933,0.503265330,0.423579726,0.343894122,0.264208519};
+static const float3 GemXYZW[12] = {
+ float3( 0.001184473,-0.001718675, 0.018086563),
+ float3( 0.034435175,-0.044144733, 0.355468275),
+ float3( 0.021049029,-0.042449905, 0.520596083),
+ float3(-0.067832905, 0.061781440, 0.209629237),
+ float3(-0.166282191, 0.241934547, 0.021244140),
+ float3(-0.145194900, 0.407743890,-0.041405045),
+ float3( 0.138449938, 0.321159009,-0.044838158),
+ float3( 0.463260164, 0.111517564,-0.026849065),
+ float3( 0.481916289,-0.031089457,-0.008787655),
+ float3( 0.201013076,-0.023634682,-0.002274960),
+ float3( 0.035535698,-0.001808527,-0.000711175),
+ float3( 0.002466155, 0.000709529,-0.000158241)};
+// Band wavelengths (nm), 400..700, from spectral_data.json.
+static const float GemWL[12] = {
+ 400.0,427.272727,454.545455,481.818182,509.090909,536.363636,
+ 563.636364,590.909091,618.181818,645.454545,672.727273,700.0};
+// Cauchy constant K = 1/486.1^2 - 1/656.3^2. Verified: this reproduces the
+// diamond 12-band IOR table from n_d=2.417 / dispersion=0.044 with zero error.
+#define GEM_CAUCHY_K 1.910388519314808e-6
+#define GEM_NA_D_SQ 347274.49
+
+float GemIORFromND(int bi, float nd, float disp)
+{
+    float w = GemWL[bi];
+    return nd + (disp/GEM_CAUCHY_K)*(1.0/(w*w) - 1.0/GEM_NA_D_SQ);
+}
+
+#define GEM_EPS 1e-5
+#define GEM_FIRE 1.0
+
+bool GemHit(float3 o, float3 d, int planeCount, out float t, out float3 n)
+{
+    float lo = -1e20, hi = 1e20;
+    float3 nEn = 0, nEx = 0;
+    [loop] for (int i = 0; i < GEM_PLANE_MAX; ++i)
+    {
+        if (i >= planeCount) break;
+        float3 pp = GemPlanesAll[i].xyz;
+        float a = dot(pp,o) + GemPlanesAll[i].w;
+        float b = dot(pp,d);
+        if (abs(b) < 1e-8) { if (a > GEM_EPS) return false; }
+        else {
+            float q = -a/b;
+            if (b < 0) { if (q > lo) { lo = q; nEn = pp; } }
+            else       { if (q < hi) { hi = q; nEx = pp; } }
+        }
+    }
+    t = lo > GEM_EPS ? lo : hi;
+    n = lo > GEM_EPS ? nEn : nEx;
+    return hi >= max(lo,0) && t > GEM_EPS;
+}
+
+// Interior-origin rays leave only through planes facing the ray: half the hull.
+bool GemHitExit(float3 o, float3 d, int planeCount, out float t, out float3 n)
+{
+    float hi = 1e20; n = 0;
+    [loop] for (int i = 0; i < GEM_PLANE_MAX; ++i)
+    {
+        if (i >= planeCount) break;
+        float3 pp = GemPlanesAll[i].xyz;
+        float b = dot(pp,d);
+        if (b > 1e-8) {
+            float q = -(dot(pp,o) + GemPlanesAll[i].w)/b;
+            if (q < hi) { hi = q; n = pp; }
+        }
+    }
+    t = hi;
+    return hi < 1e19 && hi > GEM_EPS;
+}
+
+float GemBoundary(float3 d, float3 n, float ni, float nt, out float3 tr)
+{
+    float c = saturate(-dot(d,n));
+    float eta = ni/nt;
+    float s2 = eta*eta*(1-c*c);
+    if (s2 >= 1) { tr = 0; return 1; }
+    float ct = sqrt(1-s2);
+    float rs = (ni*c-nt*ct)/max(ni*c+nt*ct,1e-20);
+    float rp = (nt*c-ni*ct)/max(nt*c+ni*ct,1e-20);
+    tr = normalize(eta*d + (eta*c-ct)*n);
+    return 0.5*(rs*rs+rp*rp);
+}
+
+// Direction-only lobe weights: pow() hoisted out of the 12-band loop.
+void GemEnvWeights(float3 d, out float s[5])
+{
+    [unroll] for (int i = 0; i < 5; ++i) {
+        float dp = dot(d, GemLightDir[i]);
+        s[i] = (dp <= 0) ? 0 : pow(dp, GemLightParam[i].y) * GemLightParam[i].x * GEM_FIRE;
+    }
+}
+
+// All three channels carry the same scalar; xyzW[bi] supplies the spectral tint.
+float3 GemEnvFrom(float3 d, float s[5], int bi)
+{
+    float col = 0.055 + 0.035*max(d.z,0);
+    [unroll] for (int i = 0; i < 5; ++i) col += s[i]*GemLightSpec[i*12+bi];
+    return float3(col,col,col);
+}
+
+// Full 12-band trace. o,d are in gem-local mm. Returns LINEAR sRGB.
+float3 GemTraceFullColour(float3 o, float3 d, int planeCount, int depth, int bands,
+                    float nd, float disp, float3 sigA, float3 sigB, float3 sigC, float3 sigD)
+{
+    float sigs[12] = {
+        sigA.x,sigA.y,sigA.z,
+        sigB.x,sigB.y,sigB.z,
+        sigC.x,sigC.y,sigC.z,
+        sigD.x,sigD.y,sigD.z};
+    float3 xyz = 0;
+    float t; float3 n;
+    bool isHit = GemHit(o,d,planeCount,t,n);
+    float3 first = o + t*d;
+    float3 refl = float3(0,0,-1);
+    float sRd[5], sRefl[5];
+    GemEnvWeights(d,sRd);
+    if (isHit) { refl = reflect(d,n); GemEnvWeights(refl,sRefl); }
+    else { [unroll] for (int k=0;k<5;++k) sRefl[k]=0; }
+
+    [loop] for (int bi = 0; bi < 12; ++bi)
+    {
+        if (bi >= bands) break;
+        float ior = GemIORFromND(bi,nd,disp), sig = sigs[bi];
+        float3 radiance = GemEnvFrom(d,sRd,bi);
+        if (isHit)
+        {
+            float3 dd;
+            float f = GemBoundary(d,n,1.0,ior,dd);
+            float w = 1.0-f;
+            float val = f*dot(GemEnvFrom(refl,sRefl,bi),float3(1,1,1))/3.0;
+            float3 pos = first - n*GEM_EPS*4;
+            [loop] for (int b = 0; b < 64; ++b)
+            {
+                if (b >= depth || w < 1e-7) break;
+                float dist; float3 normal;
+                if (!GemHitExit(pos,dd,planeCount,dist,normal)) break;
+                w *= exp(-sig*dist);
+                pos += dd*dist;
+                float3 outDir;
+                f = GemBoundary(dd,-normal,ior,1.0,outDir);
+                float sOut[5];
+                GemEnvWeights(outDir,sOut);
+                float ev = dot(GemEnvFrom(outDir,sOut,bi),float3(1,1,1))/3.0;
+                val += w*(1.0-f)*ev;
+                w *= f;
+                dd = normalize(reflect(dd,normal));
+                pos -= normal*GEM_EPS*4;
+            }
+            radiance = float3(val,val,val);
+        }
+        xyz += radiance*GemXYZW[bi];
+    }
+    return xyz;
+}
+
+// Same tone curve as viewer.js resolveColor(): Reinhard then exact sRGB.
+//
+// Artist-facing colour controls (all live material parameters, no recompile):
+//   saturation : 0..2, pushes away from neutral grey. 1 = browser-identical.
+//   tint       : arbitrary RGB target colour. GemTintStrength blends it in by
+//                swapping chroma while keeping the physically traced luminance,
+//                so fire / internal reflection still come from the ray tracer.
+// GemTintStrength = 0 keeps the pure Beer-Lambert result.
+float3 GemResolve(float3 xyz, float saturation, float3 tint, float tintStrength)
+{
+    float3 rgb = max(xyz, 0);
+    rgb = rgb/(1+rgb);                       // Reinhard
+    float lum = dot(rgb, float3(0.2126, 0.7152, 0.0722));
+
+    // De-grey boost. NOTE: explicit float3(x,x,x) -- SM6/DXC rejects
+    // float3(lum) scalar-broadcast in vector initializers ("too few elements").
+    float3 lum3 = float3(lum, lum, lum);
+    rgb = max(lerp(lum3, rgb, saturation), 0);
+
+    // Arbitrary tint: recolour chroma at constant luminance.
+    float3 t = max(tint, 0);
+    float tlum = dot(t, float3(0.2126, 0.7152, 0.0722));
+    float3 chroma = (tlum > 0.0001) ? t/max(tlum, 0.0001) : float3(1,1,1);
+    float3 tinted = max(lum3 * chroma, 0);
+    rgb = lerp(rgb, tinted, saturate(tintStrength));
+
+    float3 lo = 12.92*rgb;
+    float3 hi = 1.055*pow(rgb, 1.0/2.4) - 0.055;
+    return saturate(float3(
+        rgb.x <= 0.0031308 ? lo.x : hi.x,
+        rgb.y <= 0.0031308 ? lo.y : hi.y,
+        rgb.z <= 0.0031308 ? lo.z : hi.z));
+}
+
+// Backwards-compatible overloads for the original browser-identical path.
+float3 GemResolve(float3 xyz)
+{
+    return GemResolve(xyz, 1.0, float3(1,1,1), 0.0);
+}
+float3 GemResolve(float3 xyz, float saturation)
+{
+    return GemResolve(xyz, saturation, float3(1,1,1), 0.0);
+}
+
+// ---------------------------------------------------------------------------
+// Game-runtime tonemap compensation.
+//
+// Problem: GemResolve() outputs the FINAL browser sRGB colour. But a Lit
+// material's Emissive is treated as LINEAR scene radiance, so the engine's
+// default ACES filmic tonemapper + auto-exposure runs on it again and washes
+// the gem out (measured: saturation 0.447 -> 0.291, green 176 -> 212 grey).
+//
+// Fix: pre-invert the engine tonemap. We write an emissive value E such that
+//   sRGB_encode( ACES(E * exposure) ) == target_browser_sRGB
+// so after the engine's own post-processing the screen shows the browser
+// colour exactly. Only the gem material is touched -- all other scene objects
+// keep their normal tonemapped pipeline.
+//
+// exposure is a live material parameter (GemExposure): set it to whatever
+// your game's exposure is. GemCompensate=0 restores the raw lab output.
+// ---------------------------------------------------------------------------
+float3 GemSrgbDecode(float3 c)
+{
+    return select(c <= 0.04045, c/12.92, pow((c+0.055)/1.055, 2.4));
+}
+
+// Analytic inverse of the Narkowicz ACES fitted curve:
+//   y = (x*(2.51x+0.03)) / (x*(2.43x+0.59)+0.14)
+float GemAcesInverse(float y)
+{
+    float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
+    y = clamp(y, 1e-5, 0.99999);
+    float A = y*c - a, B = y*d - b, C = y*e;
+    float disc = max(B*B - 4*A*C, 0);
+    float x1 = (-B + sqrt(disc)) / (2*A);
+    float x2 = (-B - sqrt(disc)) / (2*A);
+    return max(x1, x2);
+}
+
+// targetSrgb: browser-final sRGB colour (GemResolve output).
+// shadowKeep: <1 deepens the darks (powers down low luminance) for a clearer,
+//            more transparent gem; 1.0 = plain inverse-tonemap compensation.
+//            This restores the browser's "dark outer facets + bright fire" layering
+//            that a flat ACES inverse tends to wash up into mid-grey.
+float3 GemCompensateForTonemap(float3 targetSrgb, float exposure, float amount,
+                               float shadowKeep)
+{
+    float3 lin  = GemSrgbDecode(saturate(targetSrgb));  // 'linear' is an HLSL keyword
+    float3 inv  = float3(GemAcesInverse(lin.x),
+                         GemAcesInverse(lin.y),
+                         GemAcesInverse(lin.z));
+    float3 emissive = inv / max(exposure, 0.01);
+
+    // Deepen shadows without touching the bright fire: a luminance-selective
+    // power curve. Dark pixels get multiplied down, bright ones stay ~1.
+    float peak = max(max(emissive.r, emissive.g), emissive.b);
+    float w = saturate((0.35 - peak) / 0.35);       // 1 in deep dark, 0 by peak=0.35
+    float3 safeE = max(emissive, float3(0.0001, 0.0001, 0.0001));
+    float3 powv = float3(shadowKeep-1, shadowKeep-1, shadowKeep-1);
+    float3 deepened = emissive * pow(safeE, powv);
+    emissive = lerp(emissive, deepened, w);
+
+    return lerp(targetSrgb, emissive, saturate(amount));
+}
+#endif

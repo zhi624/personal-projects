@@ -1,0 +1,4 @@
+// Auto wrapper for SHIELD_ROSE
+#include "SHIELD_ROSE.ush"
+#define GEM_RADIUS_MM 3.1753000
+#include "/Project/GemOpticsCore.ush"

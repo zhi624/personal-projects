@@ -1,0 +1,159 @@
+// GemOptics V5 - Spectral close-up HLSL (UE5.4 / 5.5 / 5.7 / 5.8)
+//
+// Faithful port of the WebGL/NumPy half-space tracer: 3 or 6 spectral bands,
+// Cauchy dispersion, Beer-Lambert absorption, multi-bounce internal reflection.
+// Intended for HERO/CLOSE-UP shots only: cost is ~(bands x bounces x facets)
+// plane intersections per pixel. For the many-gem realtime path use
+// GemOpticsNative.ush instead.
+//
+// Units are millimetres; GemShapePlanes.ush stores every shape/style planes.
+//
+// PERF PASS (2026-12-01): the bounce loop now calls GemTraceHitExit instead of
+// GemTraceHit - an interior ray can only leave through facets facing away, so
+// half the hull need not be transformed. Mathematically identical output.
+// STATUS: ported from the WebGL kernel where it is bit-identical and worth
+// 1.6-1.8x. NOT re-compiled or re-measured inside UE this session - the
+// material shader cache in this project does not invalidate on include-only
+// edits, so the engine kept running the previous build. Revert = swap the one
+// GemTraceHitExit call in GemTraceBand back to GemTraceHit.
+// See UE5_PERF_NOTES.md.
+//
+// NOT compile-verified inside the UE5 editor here - paste into a Custom node
+// or Material Function and compile-check before shipping.
+
+#ifndef GEMOPTICS_SPECTRAL_ROUND_USH
+#define GEMOPTICS_SPECTRAL_ROUND_USH
+#include "GemShapePlanes_round.ush"
+
+#define GEM_SPECTRAL_MAX_BOUNCES 24
+
+// Half-space slab intersection. o,d in gem-local mm space.
+bool GemTraceHit(float3 o, float3 d, int planeStart, int planeCount,
+                 out float tEnter, out float3 nEnter)
+{
+    float lo = -1e20, hi = 1e20;
+    float3 nEn = 0, nEx = 0;
+    // NOTE: keep the bound GEM_PLANE_MAX (a compile-time constant) with the
+    // planeCount break inside, so that planeStart+i stays a literal index and
+    // every GemPlanesAll read can be constant-folded during unrolling. Writing
+    // `i < planeCount` makes those indices runtime values, which on D3D12 means
+    // genuinely indexed reads of a 5771-entry literal array. Cost of that change
+    // was NOT measured here (see UE5_PERF_NOTES.md) - assume it is not free.
+    [loop] for (int i = 0; i < GEM_PLANE_MAX; ++i)
+    {
+        if (i >= planeCount) break;
+        float4 p = GemPlanesAll[planeStart + i];
+        float a = dot(p.xyz, o) + p.w;
+        float b = dot(p.xyz, d);
+        if (abs(b) < 1e-8) { if (a > 1e-5) return false; }
+        else {
+            float q = -a/b;
+            if (b < 0) { if (q > lo) { lo = q; nEn = p.xyz; } }
+            else       { if (q < hi) { hi = q; nEx = p.xyz; } }
+        }
+    }
+    tEnter = lo > 1e-5 ? lo : hi;
+    nEnter = lo > 1e-5 ? nEn : nEx;
+    return hi >= max(lo, 0) && tEnter > 1e-5;
+}
+
+// Exit-only intersection for rays that start *inside* the convex hull -- which is
+// every internally reflected ray, because refraction puts it under the surface.
+// Such a ray can only leave through facets with dot(n,d) > 0, so the back half of
+// the hull never has to be transformed: roughly half the dot products and half
+// the divisions of GemTraceHit. Returns the same t and normal that GemTraceHit
+// does for interior origins, so the shaded result is unchanged.
+// (GEM_PLANE_MAX bound + inner break is deliberate -- see the note in GemTraceHit.)
+bool GemTraceHitExit(float3 o, float3 d, int planeStart, int planeCount,
+                     out float tExit, out float3 nExit)
+{
+    float hi = 1e20;
+    float3 nEx = 0;
+    [loop] for (int i = 0; i < GEM_PLANE_MAX; ++i)
+    {
+        if (i >= planeCount) break;
+        float4 p = GemPlanesAll[planeStart + i];
+        float b = dot(p.xyz, d);
+        if (b > 1e-8)
+        {
+            float q = -(dot(p.xyz, o) + p.w)/b;
+            if (q < hi) { hi = q; nEx = p.xyz; }
+        }
+    }
+    tExit = hi; nExit = nEx;
+    return hi < 1e19 && hi > 1e-5;
+}
+
+// Fresnel boundary with transmission direction (F0 exact, not Schlick).
+float GemBoundary(float3 d, float3 n, float ni, float nt, out float3 tr)
+{
+    float c = saturate(-dot(d,n));
+    float eta = ni/nt;
+    float s2 = eta*eta*(1-c*c);
+    if (s2 >= 1) { tr = 0; return 1; }   // total internal reflection
+    float ct = sqrt(1-s2);
+    float rs = (ni*c-nt*ct)/max(ni*c+nt*ct,1e-20);
+    float rp = (nt*c-ni*ct)/max(nt*c+ni*ct,1e-20);
+    tr = normalize(eta*d + (eta*c-ct)*n);
+    return 0.5*(rs*rs+rp*rp);
+}
+
+// Spectral trace for one wavelength band. ior/sigma are per-band scalars.
+// EnvSample(dir) must be supplied by the caller (TextureCube sample in world;
+// transform directions to world before calling).
+float GemTraceBand(float3 oMM, float3 d, float ior, float sigmaPerMM,
+                   int planeStart, int planeCount, int bounces,
+                   float3 envA, float3 envB, out float residual)
+{
+    float3 n; float t;
+    residual = 0;
+    if (!GemTraceHit(oMM, d, planeStart, planeCount, t, n))
+        return 0;  // caller adds background
+
+    float3 first = oMM + t*d;
+    float3 outDir;
+    float F = GemBoundary(d, n, 1.0, ior, outDir);
+    float w = 1.0 - F;
+    float value = F * dot(envA, float3(0.3333,0.3333,0.3334)); // reflected env (channel-filtered by caller)
+    float3 pos = first - n*4e-5;
+    [loop] for (int b = 0; b < GEM_SPECTRAL_MAX_BOUNCES; ++b)
+    {
+        if (b >= bounces || w < 1e-5) break;
+        float dist; float3 normal;
+        if (!GemTraceHitExit(pos, d, planeStart, planeCount, dist, normal)) break;
+        w *= exp(-max(sigmaPerMM,0)*dist);
+        pos += d*dist;
+        float f2 = GemBoundary(d, -normal, ior, 1.0, outDir);
+        if (f2 < 1)
+            value += w*(1-f2)*dot(envB, float3(0.3333,0.3333,0.3334));
+        w *= f2;
+        d = normalize(reflect(d, normal));
+        pos -= normal*4e-5;
+    }
+    residual = w;
+    return value;
+}
+
+// 3-band spectral driver. Wavelengths 450/540/610 nm; iors from Cauchy.
+// planeStart/planeCount select the shape from GemShapePlanes.ush defines.
+// sigmaPerMM is float3 absorption in those bands (from gem_data 3-band sigmas).
+float3 GemSpectral3(float3 oMM, float3 d,
+                    float n_d, float dispersion, float3 sigmaPerMM,
+                    int planeStart, int planeCount, int bounces)
+{
+    float A = n_d - (dispersion/(1.0/(486.1*486.1)-1.0/(656.3*656.3)))/(589.3*589.3);
+    float B = dispersion/(1.0/(486.1*486.1)-1.0/(656.3*656.3));
+    float3 iors = float3(A+B/(610.0*610.0), A+B/(540.0*540.0), A+B/(450.0*450.0));
+    float3 outc = 0;
+    // Caller supplies environment samples envRefl/envExit; here we pass neutral
+    // white so this function stays a pure kernel. Replace with TextureCube
+    // samples in the material graph (directions: reflect(d,n), outDir).
+    float3 envA = float3(1,1,1), envB = float3(1,1,1);
+    float r,res;
+    r = GemTraceBand(oMM,d,iors.r,sigmaPerMM.r,planeStart,planeCount,bounces,envA,envB,res); outc.r = r;
+    r = GemTraceBand(oMM,d,iors.g,sigmaPerMM.g,planeStart,planeCount,bounces,envA,envB,res); outc.g = r;
+    r = GemTraceBand(oMM,d,iors.b,sigmaPerMM.b,planeStart,planeCount,bounces,envA,envB,res); outc.b = r;
+    return outc;
+}
+
+#endif // GEMOPTICS_SPECTRAL_ROUND_USH

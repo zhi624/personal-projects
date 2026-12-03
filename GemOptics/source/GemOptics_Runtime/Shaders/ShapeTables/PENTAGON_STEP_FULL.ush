@@ -1,0 +1,4 @@
+// Auto wrapper for PENTAGON_STEP
+#include "PENTAGON_STEP.ush"
+#define GEM_RADIUS_MM 3.2878640
+#include "/Project/GemOpticsCore.ush"

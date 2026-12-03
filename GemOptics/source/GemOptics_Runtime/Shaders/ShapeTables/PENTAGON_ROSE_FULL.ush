@@ -1,0 +1,4 @@
+// Auto wrapper for PENTAGON_ROSE
+#include "PENTAGON_ROSE.ush"
+#define GEM_RADIUS_MM 3.1466740
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for SHIELD_BRILLIANT
+#include "SHIELD_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.2931760
+#include "/Project/GemOpticsCore.ush"

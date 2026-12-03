@@ -1,0 +1,4 @@
+// Auto wrapper for ROUND_STEP
+#include "ROUND_STEP.ush"
+#define GEM_RADIUS_MM 3.1544610
+#include "/Project/GemOpticsCore.ush"

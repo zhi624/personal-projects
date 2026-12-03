@@ -1,0 +1,4 @@
+// Auto wrapper for TRILLION_BRILLIANT
+#include "TRILLION_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.8557890
+#include "/Project/GemOpticsCore.ush"

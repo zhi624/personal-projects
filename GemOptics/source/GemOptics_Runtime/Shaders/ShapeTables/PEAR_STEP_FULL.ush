@@ -1,0 +1,4 @@
+// Auto wrapper for PEAR_STEP
+#include "PEAR_STEP.ush"
+#define GEM_RADIUS_MM 3.4396830
+#include "/Project/GemOpticsCore.ush"

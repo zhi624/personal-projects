@@ -1,0 +1,4 @@
+// Auto wrapper for KITE_BRILLIANT
+#include "KITE_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.1518580
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for PEAR_CABOCHON
+#include "PEAR_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.4199120
+#include "/Project/GemOpticsCore.ush"

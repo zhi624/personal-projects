@@ -1,0 +1,4 @@
+// Auto wrapper for OCTAGON_STEP
+#include "OCTAGON_STEP.ush"
+#define GEM_RADIUS_MM 3.3903950
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for ASSCHER_STEP
+#include "ASSCHER_STEP.ush"
+#define GEM_RADIUS_MM 3.8231170
+#include "/Project/GemOpticsCore.ush"

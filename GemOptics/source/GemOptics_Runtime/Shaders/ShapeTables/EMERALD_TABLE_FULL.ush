@@ -1,0 +1,4 @@
+// Auto wrapper for EMERALD_TABLE
+#include "EMERALD_TABLE.ush"
+#define GEM_RADIUS_MM 3.7899890
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for ROUND_BRILLIANT
+#include "ROUND_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.1276930
+#include "/Project/GemOpticsCoreColour.ush"

@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>GemOptics • FireLab</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#05080e;color:#d7e7f6;font:14px system-ui}header{padding:22px 30px;border-bottom:1px solid #1c3044}h1{margin:0;font-size:24px;letter-spacing:1px}header small{color:#6d9cb8}main{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:22px;padding:24px}canvas{width:100%;aspect-ratio:16/9;display:block;border:1px solid #162a3e;background:black}aside{border-left:1px solid #1c3044;padding-left:20px}label{display:block;margin:0 0 20px}input{width:100%;accent-color:#30caff}select,button{background:#10283a;border:1px solid #265b7a;color:#d8f5ff;padding:8px;border-radius:5px}button{cursor:pointer}#status{color:#72c2dd;line-height:1.6;white-space:pre-wrap;font-size:12px}p{color:#7da0b7;line-height:1.7}a{color:#55cef2}.note{padding:0 25px 20px}@media(max-width:800px){main{grid-template-columns:1fr}aside{border-left:0}}</style>
+<header><h1>GEMOPTICS / FIRELAB</h1><small>内部火彩 · 光子焦散 · HDR 泛光</small></header>
+<main><section><canvas id="view" width="960" height="540"></canvas><p>白色小光源产生火彩，蓝青色环境形成明暗切面。地面亮纹来自光源方向的光线追踪。</p><p id="status">正在初始化…</p></section><aside>
+<label>视图 <select id="viewMode"><option value="wide">宝石与地面焦散</option><option value="close">内部火彩近景</option><option value="floor">仅查看地面焦散</option></select></label>
+<label>宝石状态 <select id="pose"><option value="0">直立</option><option value="1">倾斜 10.3°（重新追踪光斑）</option></select></label>
+<label>RGB 色散 <select id="disp"><option value="1">开启</option><option value="0">关闭（直立对照）</option></select></label>
+<label>内部边界次数 <select id="depth"><option>8</option><option>12</option><option selected>32</option><option>64</option></select></label>
+<label>照明 <select id="lightMode"><option value="0">蓝青＋白光</option><option value="1">白光中性对照</option></select></label>
+<label>地面材质 <select id="floorStyle"><option value="0">蓝色接收面</option><option value="1">中性接收面</option></select></label>
+<label>曝光 <input id="exposure" type="range" min=".1" max="3" value=".9" step=".05"></label>
+<label>泛光 <input id="bloom" type="range" min="0" max="1" value=".22" step=".01"></label>
+<label>地面焦散强度 <input id="gain" type="range" min="0" max="20" value="8" step=".25"></label>
+<label>观察方位 <input id="orbit" type="range" min="-.8" max=".8" value=".1" step=".01"></label>
+<button id="spin">环绕观察</button> <button id="test">保存测试</button>
+<p>光斑为预计算结果，观察角度可实时变化。更改宝石状态会切换独立重算的光斑；不是逐帧动态光子模拟。倾斜状态只提供开启色散的结果。</p>
+</aside></main><div class="note"><a href="results/caustic.png">焦散纹理</a> · <a href="results/numerical.json">光线追踪记录</a> · <a href="README.md">实现与限制</a></div>
+<script src="lab.js"></script></html>

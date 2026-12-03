@@ -1,0 +1,4 @@
+// Auto wrapper for MARQUISE_ROSE
+#include "MARQUISE_ROSE.ush"
+#define GEM_RADIUS_MM 3.4872750
+#include "/Project/GemOpticsCore.ush"

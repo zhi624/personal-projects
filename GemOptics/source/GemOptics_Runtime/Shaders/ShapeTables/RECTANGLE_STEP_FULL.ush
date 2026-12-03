@@ -1,0 +1,4 @@
+// Auto wrapper for RECTANGLE_STEP
+#include "RECTANGLE_STEP.ush"
+#define GEM_RADIUS_MM 4.3532320
+#include "/Project/GemOpticsCore.ush"

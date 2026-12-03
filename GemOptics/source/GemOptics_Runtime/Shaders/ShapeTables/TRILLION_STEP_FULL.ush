@@ -1,0 +1,4 @@
+// Auto wrapper for TRILLION_STEP
+#include "TRILLION_STEP.ush"
+#define GEM_RADIUS_MM 3.8746770
+#include "/Project/GemOpticsCore.ush"

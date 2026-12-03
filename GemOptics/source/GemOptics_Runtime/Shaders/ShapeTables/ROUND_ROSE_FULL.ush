@@ -1,0 +1,4 @@
+// Auto wrapper for ROUND_ROSE
+#include "ROUND_ROSE.ush"
+#define GEM_RADIUS_MM 3.0070140
+#include "/Project/GemOpticsCore.ush"

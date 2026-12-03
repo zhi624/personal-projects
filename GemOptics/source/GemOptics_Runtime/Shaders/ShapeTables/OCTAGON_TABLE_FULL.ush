@@ -1,0 +1,4 @@
+// Auto wrapper for OCTAGON_TABLE
+#include "OCTAGON_TABLE.ush"
+#define GEM_RADIUS_MM 3.3529950
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for RECTANGLE_CABOCHON
+#include "RECTANGLE_CABOCHON.ush"
+#define GEM_RADIUS_MM 4.3376270
+#include "/Project/GemOpticsCore.ush"

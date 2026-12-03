@@ -1,0 +1,4 @@
+// Auto wrapper for HEXAGON_STEP
+#include "HEXAGON_STEP.ush"
+#define GEM_RADIUS_MM 3.4929390
+#include "/Project/GemOpticsCore.ush"

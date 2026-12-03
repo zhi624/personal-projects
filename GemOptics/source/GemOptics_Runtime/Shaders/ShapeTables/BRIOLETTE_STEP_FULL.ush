@@ -1,0 +1,4 @@
+// Auto wrapper for BRIOLETTE_STEP
+#include "BRIOLETTE_STEP.ush"
+#define GEM_RADIUS_MM 3.7246680
+#include "/Project/GemOpticsCore.ush"

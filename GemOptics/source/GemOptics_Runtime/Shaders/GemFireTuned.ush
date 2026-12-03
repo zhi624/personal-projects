@@ -1,0 +1,20 @@
+#include "/Project/ShapeTables/ROUND_BRILLIANT.ush"
+#include "/Project/GemOpticsCoreColourLinear.ush"
+float3 FLEnv(float3 d){
+float3 c=float3(.0006,.0008,.0012);
+c+=pow(max(0,dot(d,normalize(float3(-.45,-.2,.87)))),700)*60;
+c+=pow(max(0,dot(d,normalize(float3(.5,-.4,.6)))),32)*float3(.025,.32,1)*16;
+c+=pow(max(0,dot(d,normalize(float3(-.8,.2,.3)))),90)*float3(.01,.8,1)*12;
+float strip=exp(-pow((dot(d,normalize(float3(.1,.8,.3)))-.3)*14,2))*pow(max(d.z,0),.5);
+return c+strip*float3(.01,.15,.8)*2;}
+float3 FLTrace(float3 o,float3 rd){
+float t;float3 n;if(!GemHit(o,rd,GEM_PLANE_TOTAL,t,n))return 0;
+float3 first=o+t*rd,result=0;float3 eta=float3(2.407,2.417,2.435);
+[unroll]for(int ch=0;ch<3;ch++){
+float3 d;float f=GemBoundary(rd,n,1,eta[ch],d),w=1-f;
+float value=f*FLEnv(reflect(rd,n))[ch];float3 pos=first-n*4e-5;
+[loop]for(int b=0;b<32;b++){if(w<1e-7)break;float dist;float3 normal;
+if(!GemHitExit(pos,d,GEM_PLANE_TOTAL,dist,normal))break;pos+=dist*d;
+float3 tr;f=GemBoundary(d,-normal,eta[ch],1,tr);
+if(f<1)value+=w*(1-f)*FLEnv(tr)[ch];w*=f;d=normalize(reflect(d,normal));pos-=normal*4e-5;}
+result[ch]=value;}return max(result,0);}

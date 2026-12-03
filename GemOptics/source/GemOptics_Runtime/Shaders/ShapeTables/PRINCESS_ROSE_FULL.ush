@@ -1,0 +1,4 @@
+// Auto wrapper for PRINCESS_ROSE
+#include "PRINCESS_ROSE.ush"
+#define GEM_RADIUS_MM 4.2476030
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for PENTAGON_TABLE
+#include "PENTAGON_TABLE.ush"
+#define GEM_RADIUS_MM 3.2492830
+#include "/Project/GemOpticsCore.ush"

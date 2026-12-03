@@ -1,0 +1,4 @@
+// Auto wrapper for SHIELD_STEP
+#include "SHIELD_STEP.ush"
+#define GEM_RADIUS_MM 3.3152710
+#include "/Project/GemOpticsCore.ush"

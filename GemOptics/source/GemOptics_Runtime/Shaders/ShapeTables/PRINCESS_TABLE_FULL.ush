@@ -1,0 +1,4 @@
+// Auto wrapper for PRINCESS_TABLE
+#include "PRINCESS_TABLE.ush"
+#define GEM_RADIUS_MM 4.3241670
+#include "/Project/GemOpticsCore.ush"

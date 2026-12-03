@@ -1,0 +1,4 @@
+// Auto wrapper for HEXAGON_TABLE
+#include "HEXAGON_TABLE.ush"
+#define GEM_RADIUS_MM 3.4566480
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for SQUARE_ROSE
+#include "SQUARE_ROSE.ush"
+#define GEM_RADIUS_MM 4.2476030
+#include "/Project/GemOpticsCore.ush"

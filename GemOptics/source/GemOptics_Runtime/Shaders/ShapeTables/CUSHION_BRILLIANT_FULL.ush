@@ -1,0 +1,4 @@
+// Auto wrapper for CUSHION_BRILLIANT
+#include "CUSHION_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.9724470
+#include "/Project/GemOpticsCore.ush"

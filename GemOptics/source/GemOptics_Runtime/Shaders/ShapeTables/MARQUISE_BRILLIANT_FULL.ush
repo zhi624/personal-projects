@@ -1,0 +1,4 @@
+// Auto wrapper for MARQUISE_BRILLIANT
+#include "MARQUISE_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.5949360
+#include "/Project/GemOpticsCore.ush"

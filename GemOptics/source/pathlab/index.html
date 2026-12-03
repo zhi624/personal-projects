@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>GemOptics · Path Cache Test</title>
+<style>body{margin:0;background:#080e17;color:#d9e8f8;font:14px system-ui}header{padding:20px 26px;border-bottom:1px solid #243245}h1{margin:0;font-size:23px}main{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px}canvas{width:100%;aspect-ratio:32/9;background:black;border:1px solid #243245}label{display:block;margin-bottom:22px}input{width:100%;accent-color:#35c8ff}select,button{background:#17354b;color:white;border:1px solid #377695;padding:8px}small,p{color:#92adc6;line-height:1.7}#status{white-space:pre-wrap;font-size:12px}.labels{display:flex;justify-content:space-around;margin-bottom:12px}a{color:#51c7ed}@media(max-width:850px){main{grid-template-columns:1fr}}</style>
+<header><h1>GemOptics / 内部光路预计算实验</h1><small>左：实时求交与内部反射　／　右：读取出射方向、权重和光程</small></header>
+<main><section><div class="labels"><span>实时追踪</span><span>光路查表</span></div><canvas id="view" width="768" height="216"></canvas><p>同一切割、IOR、32 次参考深度，相同灯光与显示处理。关闭泛光和地面，便于直接观察内部光学差异。</p><p id="status">初始化…</p></section><aside>
+<label>观察方位 <input id="angle" type="range" min="-.2" max=".4" step=".01" value=".1"></label>
+<label>保留路径 <select id="paths"><option value="8">每通道 8 条</option><option value="4">每通道 4 条</option></select></label>
+<label>视角处理 <select id="interp"><option value="0">最近采样视角</option><option value="1">相邻视角混合</option></select></label>
+<label>灯光方位 <input id="lightAngle" type="range" min="-1" max="1" step=".05" value="0"></label>
+<label>照明 <select id="light"><option value="0">蓝青＋白光</option><option value="1">白光对照</option></select></label>
+<label>红通道吸收 mm⁻¹ <input id="absorb" type="range" min="0" max=".5" step=".01" value="0"></label>
+<label>曝光 <input id="exposure" type="range" min=".2" max="2" step=".05" value=".9"></label>
+<button id="test">运行对照与 GPU 测试</button><p>只烘焙 -.2、.1、.4 rad 三个方位。未采样视角会跳变或产生混合误差；IOR、切割、观察仰角与构图固定。</p></aside></main><script src="lab.js"></script></html>

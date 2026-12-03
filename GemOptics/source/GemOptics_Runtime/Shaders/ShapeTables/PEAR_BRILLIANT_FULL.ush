@@ -1,0 +1,4 @@
+// Auto wrapper for PEAR_BRILLIANT
+#include "PEAR_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.4183920
+#include "/Project/GemOpticsCore.ush"

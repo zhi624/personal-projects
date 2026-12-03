@@ -1,0 +1,4 @@
+// Auto wrapper for ASSCHER_TABLE
+#include "ASSCHER_TABLE.ush"
+#define GEM_RADIUS_MM 3.7899890
+#include "/Project/GemOpticsCore.ush"

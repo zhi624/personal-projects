@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>GemOptics V1 • Optical bench</title>
+<style>body{margin:0;background:#0b1019;color:#dce7f6;font:15px system-ui}header{padding:20px 28px;border-bottom:1px solid #283243}h1{margin:0;font-size:25px}main{display:flex;gap:28px;padding:24px}canvas{width:min(65vw,720px);height:min(65vw,720px);background:#101622;border:1px solid #283243}aside{max-width:320px}label{display:block;margin:20px 0}input{width:100%}select,button{background:#24334a;color:white;padding:8px;border:1px solid #475b78}small{color:#91a5c1;line-height:1.6}#status{white-space:pre-wrap;color:#91e0cd}a{color:#8ce5d2}</style>
+<header><h1>GemOptics V1 / 宝石光学实验台</h1><small>Convex halfspaces · exact Fresnel · RGB dispersion · absorption · environment lighting</small></header>
+<main><canvas id="view" width="384" height="384"></canvas><aside>
+<label>宝石 <select id="gem"><option value="diamond">圆钻 / Diamond</option><option value="paraiba">梨形 / Paraiba</option></select></label>
+<label>内部边界次数 <select id="depth"><option>1</option><option>3</option><option>5</option><option selected>8</option><option>12</option><option>32</option></select></label>
+<label>折射率 <output id="io"></output><input id="ior" type="range" min="1.1" max="2.8" step=".001" value="2.417"></label>
+<label>RGB 色散倍率 <output id="di"></output><input id="disp" type="range" min="0" max="3" step=".05" value="1"></label>
+<label>吸收倍率 <output id="ab"></output><input id="abs" type="range" min="0" max="3" step=".05" value="1"></label>
+<label>角度 <input id="angle" type="range" min="0" max="6.28" step=".01" value=".35"></label>
+<label>分辨率 <select id="resolution"><option>128</option><option selected>384</option><option>640</option></select></label>
+<button id="spin">自动旋转</button> <button id="bench">运行 GPU 测试</button><p id="status">初始化 WebGL2…</p>
+<small>程序化近似切割，非标准 57 面明亮式；帕拉伊巴是各向同性艺术预设。内置 HDR 程序环境，无外部素材。未模拟外部焦散、双折射或包裹体。<br><a href="results/comparison.png">数值参考图</a> · <a href="results/measurements.json">测试数据</a></small>
+</aside></main><script src="viewer.js"></script></html>

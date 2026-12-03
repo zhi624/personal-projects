@@ -1,0 +1,4 @@
+// Auto wrapper for EMERALD_STEP
+#include "EMERALD_STEP.ush"
+#define GEM_RADIUS_MM 3.8231170
+#include "/Project/GemOpticsCore.ush"

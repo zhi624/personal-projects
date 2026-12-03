@@ -1,0 +1,4 @@
+// Auto wrapper for EMERALD_CABOCHON
+#include "EMERALD_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.8053390
+#include "/Project/GemOpticsCore.ush"

@@ -1,0 +1,4 @@
+// Auto wrapper for BAGUETTE_TABLE
+#include "BAGUETTE_TABLE.ush"
+#define GEM_RADIUS_MM 4.3241670
+#include "/Project/GemOpticsCore.ush"

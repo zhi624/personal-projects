@@ -1,0 +1,4 @@
+// Auto wrapper for ROUND_TABLE
+#include "ROUND_TABLE.ush"
+#define GEM_RADIUS_MM 3.1142280
+#include "/Project/GemOpticsCore.ush"

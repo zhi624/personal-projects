@@ -1,0 +1,4 @@
+// Auto wrapper for HEXAGON_CABOCHON
+#include "HEXAGON_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.4734720
+#include "/Project/GemOpticsCore.ush"

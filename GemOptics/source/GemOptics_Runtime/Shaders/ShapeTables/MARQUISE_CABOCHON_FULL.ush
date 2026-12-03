@@ -1,0 +1,4 @@
+// Auto wrapper for MARQUISE_CABOCHON
+#include "MARQUISE_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.5963820
+#include "/Project/GemOpticsCore.ush"

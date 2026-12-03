@@ -1,0 +1,4 @@
+// Auto wrapper for COIN_BRILLIANT
+#include "COIN_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.1312310
+#include "/Project/GemOpticsCore.ush"

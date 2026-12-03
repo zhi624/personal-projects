@@ -1,0 +1,4 @@
+// Auto wrapper for KITE_TABLE
+#include "KITE_TABLE.ush"
+#define GEM_RADIUS_MM 3.1349670
+#include "/Project/GemOpticsCore.ush"

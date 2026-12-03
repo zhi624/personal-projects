@@ -1,0 +1,4 @@
+// Auto wrapper for PENTAGON_CABOCHON
+#include "PENTAGON_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.2671750
+#include "/Project/GemOpticsCore.ush"

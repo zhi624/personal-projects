@@ -1,0 +1,32 @@
+#include "/Project/GemRuntimeHulls.ush"
+// Shared optical core; only the hull range and per-object CPD vary by cut.
+bool GRHit(float3 o,float3 d,int start,int count,bool interior,out float t,out float3 n){
+ float lo=-1e20,hi=1e20;float3 en=0,ex=0;
+ [loop]for(int j=0;j<66;j++){if(j>=count)break;float4 p=GRPlanes[start+j];float b=dot(p.xyz,d);
+  if(interior){if(b>1e-8){float q=-(dot(p.xyz,o)+p.w)/b;if(q<hi){hi=q;ex=p.xyz;}}}
+  else{float a=dot(p.xyz,o)+p.w;if(abs(b)<1e-8){if(a>1e-5){t=0;n=0;return false;}}
+   else{float q=-a/b;if(b<0){if(q>lo){lo=q;en=p.xyz;}}else if(q<hi){hi=q;ex=p.xyz;}}}
+ }
+ t=lo>1e-5?lo:hi;n=lo>1e-5?en:ex;return hi>=max(lo,0)&&t>1e-5&&t<1e19;
+}
+float3 GREnv(float3 d,float yaw,Texture2D Env,SamplerState EnvSampler,float baked){
+ float c=cos(yaw),s=sin(yaw);d=float3(c*d.x+s*d.y,-s*d.x+c*d.y,d.z);
+ if(baked>.5){float2 uv=float2(atan2(d.y,d.x)/6.283185307+.5,acos(clamp(d.z,-1,1))/3.141592654);return Texture2DSampleLevel(Env,EnvSampler,uv,0).rgb;}
+ return FLEnv(d);
+}
+float3 GRTrace(float3 o,float3 rd,float3 ax,float3 ay,float3 az,int budget,int cut,float nd,float dispersion,float3 sigma,float threshold,float yaw,Texture2D Env,SamplerState EnvSampler,float baked){
+ int start=cut==1?57:0,count=cut==1?66:57;float t;float3 n;
+ if(!GRHit(o,rd,start,count,false,t,n))return 0;
+ float3 first=o+t*rd,result=0;float3 wavelength=float3(656.3,587.6,486.1);
+ float3 eta=nd+(dispersion/1.910388519314808e-6)*(1/(wavelength*wavelength)-1/(587.6*587.6));
+ [unroll]for(int ch=0;ch<3;ch++){
+  float3 d;float f=GemBoundary(rd,n,1,eta[ch],d),w=1-f;
+  float value=f*GREnv(FLWorld(reflect(rd,n),ax,ay,az),yaw,Env,EnvSampler,baked)[ch];float3 pos=first*(1-1e-5);
+  [loop]for(int b=0;b<32;b++){if(b>=budget||w<threshold)break;float dist;float3 nn;
+   if(!GRHit(pos,d,start,count,true,dist,nn))break;pos+=dist*d;w*=exp(-sigma[ch]*dist);
+   float3 tr;f=GemBoundary(d,-nn,eta[ch],1,tr);
+   if(f<1)value+=w*(1-f)*GREnv(FLWorld(tr,ax,ay,az),yaw,Env,EnvSampler,baked)[ch];
+   w*=f;d=normalize(reflect(d,nn));pos*=1-1e-5;
+  }result[ch]=value;
+ }return max(result,0);
+}

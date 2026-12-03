@@ -1,0 +1,4 @@
+// Auto wrapper for CUSHION_ROSE
+#include "CUSHION_ROSE.ush"
+#define GEM_RADIUS_MM 3.8752880
+#include "/Project/GemOpticsCore.ush"

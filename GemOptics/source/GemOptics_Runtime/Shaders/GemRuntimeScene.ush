@@ -1,0 +1,21 @@
+// Generated from the V2 transport loop; hull and boundary helpers remain shared.
+float3 GREnvScene(float3 d,float yaw,Texture2D Env,SamplerState EnvSampler,float baked,TextureCube SceneEnv,SamplerState SceneEnvSampler,float useScene){
+ if(useScene>.5){float c=cos(yaw),s=sin(yaw);d=float3(c*d.x+s*d.y,-s*d.x+c*d.y,d.z);return TextureCubeSampleLevel(SceneEnv,SceneEnvSampler,d,0).rgb;}
+ return GREnv(d,yaw,Env,EnvSampler,baked);
+}
+float3 GRTraceScene(float3 o,float3 rd,float3 ax,float3 ay,float3 az,int budget,int cut,float nd,float dispersion,float3 sigma,float threshold,float yaw,Texture2D Env,SamplerState EnvSampler,float baked,TextureCube SceneEnv,SamplerState SceneEnvSampler,float useScene){
+ int start=cut==1?57:0,count=cut==1?66:57;float t;float3 n;
+ if(!GRHit(o,rd,start,count,false,t,n))return 0;
+ float3 first=o+t*rd,result=0;float3 wavelength=float3(656.3,587.6,486.1);
+ float3 eta=nd+(dispersion/1.910388519314808e-6)*(1/(wavelength*wavelength)-1/(587.6*587.6));
+ [unroll]for(int ch=0;ch<3;ch++){
+  float3 d;float f=GemBoundary(rd,n,1,eta[ch],d),w=1-f;
+  float value=f*GREnvScene(FLWorld(reflect(rd,n),ax,ay,az),yaw,Env,EnvSampler,baked,SceneEnv,SceneEnvSampler,useScene)[ch];float3 pos=first*(1-1e-5);
+  [loop]for(int b=0;b<32;b++){if(b>=budget||w<threshold)break;float dist;float3 nn;
+   if(!GRHit(pos,d,start,count,true,dist,nn))break;pos+=dist*d;w*=exp(-sigma[ch]*dist);
+   float3 tr;f=GemBoundary(d,-nn,eta[ch],1,tr);
+   if(f<1)value+=w*(1-f)*GREnvScene(FLWorld(tr,ax,ay,az),yaw,Env,EnvSampler,baked,SceneEnv,SceneEnvSampler,useScene)[ch];
+   w*=f;d=normalize(reflect(d,nn));pos*=1-1e-5;
+  }result[ch]=value;
+ }return max(result,0);
+}

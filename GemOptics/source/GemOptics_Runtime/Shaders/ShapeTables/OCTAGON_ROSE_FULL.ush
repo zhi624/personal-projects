@@ -1,0 +1,4 @@
+// Auto wrapper for OCTAGON_ROSE
+#include "OCTAGON_ROSE.ush"
+#define GEM_RADIUS_MM 3.2536580
+#include "/Project/GemOpticsCore.ush"

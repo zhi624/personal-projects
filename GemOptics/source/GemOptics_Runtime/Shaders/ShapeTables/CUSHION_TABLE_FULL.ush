@@ -1,0 +1,4 @@
+// Auto wrapper for CUSHION_TABLE
+#include "CUSHION_TABLE.ush"
+#define GEM_RADIUS_MM 3.9590590
+#include "/Project/GemOpticsCore.ush"

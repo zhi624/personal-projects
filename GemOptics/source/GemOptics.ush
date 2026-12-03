@@ -1,0 +1,62 @@
+// GemOptics V1. Uncompiled UE5 port. Local coordinates and absorption: mm.
+#ifndef GEMOPTICS_V1
+#define GEMOPTICS_V1
+#include "GemPlanes.ush"
+
+bool GemHit(float3 o,float3 d,bool pear,out float t,out float3 normal)
+{
+    float lo=-1e20,hi=1e20;float3 en=0,ex=0;
+    [loop] for(int i=0;i<GEM_PLANE_COUNT;i++)
+    {
+        float4 p=pear?GemPear[i]:GemDiamond[i];
+        float a=dot(p.xyz,o)+p.w,b=dot(p.xyz,d);
+        if(abs(b)<1e-8){if(a>1e-5)return false;}
+        else {float q=-a/b;if(b<0){if(q>lo){lo=q;en=p.xyz;}}
+            else if(q<hi){hi=q;ex=p.xyz;}}
+    }
+    t=lo>1e-5?lo:hi;normal=lo>1e-5?en:ex;
+    return hi>=max(lo,0)&&t>1e-5;
+}
+float GemBoundary(float3 d,float3 n,float ni,float nt,out float3 transmitted)
+{
+    float c=saturate(-dot(d,n)),eta=ni/nt,s2=eta*eta*(1-c*c);
+    if(s2>=1){transmitted=0;return 1;}
+    float ct=sqrt(1-s2);
+    float rs=(ni*c-nt*ct)/max(ni*c+nt*ct,1e-20);
+    float rp=(nt*c-ni*ct)/max(nt*c+ni*ct,1e-20);
+    transmitted=normalize(eta*d+(eta*c-ct)*n);
+    return .5*(rs*rs+rp*rp);
+}
+// Linear HDR cube, in WORLD orientation. ObjectToWorldRotation must be orthonormal.
+float3 GemEnv(TextureCube env,SamplerState samp,float3 localDirection,float3x3 objectToWorldRotation)
+{
+    return env.SampleLevel(samp,normalize(mul(objectToWorldRotation,localDirection)),0).rgb;
+}
+float3 GemTrace(float3 rayOriginMM,float3 rayDirection,bool pear,float3 iors,
+    float3 sigmaPerMM,int boundaryLimit,TextureCube env,SamplerState samp,
+    float3x3 objectToWorldRotation,out float3 residual)
+{
+    float3 rd=normalize(rayDirection),n;float t;residual=0;
+    if(!GemHit(rayOriginMM,rd,pear,t,n))return GemEnv(env,samp,rd,objectToWorldRotation);
+    float3 first=rayOriginMM+t*rd,color=0;
+    [unroll] for(int ch=0;ch<3;ch++)
+    {
+        float3 d;float f=GemBoundary(rd,n,1,iors[ch],d),w=1-f;
+        float value=f*GemEnv(env,samp,reflect(rd,n),objectToWorldRotation)[ch];
+        float3 pos=first-n*4e-5;
+        [loop] for(int b=0;b<64;b++)
+        {
+            if(b>=clamp(boundaryLimit,1,64)||w<1e-7)break;
+            float dist;float3 normal;
+            if(!GemHit(pos,d,pear,dist,normal))break;
+            w*=exp(-max(sigmaPerMM[ch],0)*dist);pos+=dist*d;
+            float3 outDir;f=GemBoundary(d,-normal,iors[ch],1,outDir);
+            if(f<1)value+=w*(1-f)*GemEnv(env,samp,outDir,objectToWorldRotation)[ch];
+            w*=f;d=normalize(reflect(d,normal));pos-=normal*4e-5;
+        }
+        color[ch]=value;residual[ch]=w;
+    }
+    // Entry/exit eta^2 factors cancel because both endpoints are air.
+    return color;
+}
+#endif

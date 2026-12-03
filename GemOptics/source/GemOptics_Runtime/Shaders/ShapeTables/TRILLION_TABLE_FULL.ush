@@ -1,0 +1,4 @@
+// Auto wrapper for TRILLION_TABLE
+#include "TRILLION_TABLE.ush"
+#define GEM_RADIUS_MM 3.8419940
+#include "/Project/GemOpticsCore.ush"

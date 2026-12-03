@@ -1,0 +1,4 @@
+// Auto wrapper for SHIELD_TABLE
+#include "SHIELD_TABLE.ush"
+#define GEM_RADIUS_MM 3.2770140
+#include "/Project/GemOpticsCore.ush"

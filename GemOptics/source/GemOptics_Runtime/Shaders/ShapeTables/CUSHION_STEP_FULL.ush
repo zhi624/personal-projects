@@ -1,0 +1,4 @@
+// Auto wrapper for CUSHION_STEP
+#include "CUSHION_STEP.ush"
+#define GEM_RADIUS_MM 3.9907830
+#include "/Project/GemOpticsCore.ush"

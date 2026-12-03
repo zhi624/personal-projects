@@ -1,0 +1,4 @@
+// Auto wrapper for EMERALD_BRILLIANT
+#include "EMERALD_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.8039730
+#include "/Project/GemOpticsCore.ush"

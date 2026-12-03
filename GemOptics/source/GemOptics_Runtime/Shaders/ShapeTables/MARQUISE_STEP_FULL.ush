@@ -1,0 +1,4 @@
+// Auto wrapper for MARQUISE_STEP
+#include "MARQUISE_STEP.ush"
+#define GEM_RADIUS_MM 3.6151870
+#include "/Project/GemOpticsCore.ush"

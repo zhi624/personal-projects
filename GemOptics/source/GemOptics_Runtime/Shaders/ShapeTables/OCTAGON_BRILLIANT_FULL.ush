@@ -1,0 +1,4 @@
+// Auto wrapper for OCTAGON_BRILLIANT
+#include "OCTAGON_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.3687930
+#include "/Project/GemOpticsCore.ush"

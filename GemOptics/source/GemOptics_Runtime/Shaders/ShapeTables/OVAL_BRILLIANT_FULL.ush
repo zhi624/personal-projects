@@ -1,0 +1,4 @@
+// Auto wrapper for OVAL_BRILLIANT
+#include "OVAL_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.1312310
+#include "/Project/GemOpticsCore.ush"

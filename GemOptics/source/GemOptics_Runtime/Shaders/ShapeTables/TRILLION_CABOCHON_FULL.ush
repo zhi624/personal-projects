@@ -1,0 +1,4 @@
+// Auto wrapper for TRILLION_CABOCHON
+#include "TRILLION_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.8571370
+#include "/Project/GemOpticsCore.ush"

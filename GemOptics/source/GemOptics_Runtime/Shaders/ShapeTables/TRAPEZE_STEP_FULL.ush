@@ -1,0 +1,4 @@
+// Auto wrapper for TRAPEZE_STEP
+#include "TRAPEZE_STEP.ush"
+#define GEM_RADIUS_MM 4.3532320
+#include "/Project/GemOpticsCore.ush"

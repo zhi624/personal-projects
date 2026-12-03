@@ -1,0 +1,4 @@
+// Auto wrapper for HEXAGON_BRILLIANT
+#include "HEXAGON_BRILLIANT.ush"
+#define GEM_RADIUS_MM 3.4719750
+#include "/Project/GemOpticsCore.ush"

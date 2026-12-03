@@ -1,0 +1,4 @@
+// Auto wrapper for OVAL_TABLE
+#include "OVAL_TABLE.ush"
+#define GEM_RADIUS_MM 3.1142280
+#include "/Project/GemOpticsCore.ush"

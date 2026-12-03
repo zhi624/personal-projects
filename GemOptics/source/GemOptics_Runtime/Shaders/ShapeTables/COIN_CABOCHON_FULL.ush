@@ -1,0 +1,4 @@
+// Auto wrapper for COIN_CABOCHON
+#include "COIN_CABOCHON.ush"
+#define GEM_RADIUS_MM 3.1328910
+#include "/Project/GemOpticsCore.ush"

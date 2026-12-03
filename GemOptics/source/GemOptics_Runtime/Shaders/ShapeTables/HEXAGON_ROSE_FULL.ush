@@ -1,0 +1,4 @@
+// Auto wrapper for HEXAGON_ROSE
+#include "HEXAGON_ROSE.ush"
+#define GEM_RADIUS_MM 3.3603770
+#include "/Project/GemOpticsCore.ush"
