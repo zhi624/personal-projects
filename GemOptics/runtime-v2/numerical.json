@@ -1,0 +1,30 @@
+{
+  "Round": {
+    "closed_manifold_edges": true,
+    "hull_max_violation_mm": 5.484479923545393e-07,
+    "minimum_triangle_area_mm2": 0.06301107302568243,
+    "planes": 57,
+    "vertices": 41
+  },
+  "Pear": {
+    "closed_manifold_edges": true,
+    "hull_max_violation_mm": 3.709034706034231e-07,
+    "minimum_triangle_area_mm2": 6.483896049999993e-05,
+    "planes": 66,
+    "vertices": 80
+  },
+  "DiamondRound": {
+    "finite_nonnegative_caustic": true,
+    "peak": 2.2489824359265813
+  },
+  "ParaibaPear": {
+    "finite_nonnegative_caustic": true,
+    "peak": 8.061968649329058
+  },
+  "diamond_rgb_ior": [
+    2.403765583472466,
+    2.417,
+    2.447765583472466
+  ],
+  "original_demo_restored_byte_identical": true
+}

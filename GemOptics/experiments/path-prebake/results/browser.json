@@ -1,0 +1,85 @@
+{
+  "resolution": [
+    384,
+    216
+  ],
+  "realtime": {
+    "samples_ms": [
+      0.779264,
+      3.211264,
+      3.213312,
+      3.218432,
+      3.218432,
+      3.22048,
+      3.222528,
+      3.851264,
+      3.853312,
+      3.97824,
+      4.421632
+    ],
+    "median_ms": 3.22048
+  },
+  "cached": {
+    "samples_ms": [
+      0.00512,
+      0.036864,
+      0.037888,
+      0.038912,
+      0.038912,
+      0.047104,
+      0.0768,
+      0.0768,
+      0.079872,
+      0.089088,
+      0.090112
+    ],
+    "median_ms": 0.047104
+  },
+  "rows": [
+    {
+      "name": "exact8",
+      "display_mae": 3.066877471153063e-05,
+      "max_error": 0.9176470588235294,
+      "fraction_channels_over_005": 1.2056327160493826e-05,
+      "gl_error": 0
+    },
+    {
+      "name": "exact4",
+      "display_mae": 0.0014549544097473795,
+      "max_error": 0.9176470588235294,
+      "fraction_channels_over_005": 0.006490322788065843,
+      "gl_error": 0
+    },
+    {
+      "name": "relight",
+      "display_mae": 2.4270253368837175e-05,
+      "max_error": 0.5019607843137255,
+      "fraction_channels_over_005": 8.037551440329219e-06,
+      "gl_error": 0
+    },
+    {
+      "name": "absorption",
+      "display_mae": 2.289914165254574e-05,
+      "max_error": 0.9176470588235294,
+      "fraction_channels_over_005": 1.2056327160493826e-05,
+      "gl_error": 0
+    },
+    {
+      "name": "unseen_nearest",
+      "display_mae": 0.07363900614260604,
+      "max_error": 1,
+      "fraction_channels_over_005": 0.17777456275720166,
+      "gl_error": 0
+    },
+    {
+      "name": "unseen_blend",
+      "display_mae": 0.07763924821474479,
+      "max_error": 1,
+      "fraction_channels_over_005": 0.19122138631687244,
+      "gl_error": 0
+    }
+  ],
+  "raw_gpu_data_bytes": 59719680,
+  "renderer": "WebKit WebGL",
+  "note": "single draw timing; fixed view cache and top-weight path truncation"
+}

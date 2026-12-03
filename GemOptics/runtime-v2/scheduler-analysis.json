@@ -1,0 +1,494 @@
+{
+  "method": "Same process; 8s warmup, 6 alternating 12s phases; first 2s of each phase excluded. Three adjacent pairs, not independent process repetitions.",
+  "tests": {
+    "schedule_within": {
+      "run_dir": "Evidence\\V2\\Runs\\within_final\\schedule_within",
+      "phases": [
+        {
+          "phase": 0,
+          "event": [
+            "Schedule_Cadence"
+          ],
+          "frames": 379,
+          "counts": [
+            [
+              1,
+              8,
+              89,
+              6
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 21.588451451187336,
+            "p50": 22.2087,
+            "p95": 28.46686
+          },
+          "WallFrameMs": {
+            "mean": 26.37008918205805,
+            "p50": 27.06,
+            "p95": 32.482859999999995
+          },
+          "ManagerMs": {
+            "mean": 0.1070203166226913,
+            "p50": 0.079,
+            "p95": 0.20902999999999997
+          }
+        },
+        {
+          "phase": 1,
+          "event": [
+            "Schedule_EveryFrame"
+          ],
+          "frames": 389,
+          "counts": [
+            [
+              1,
+              8,
+              89,
+              6
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 21.105696143958866,
+            "p50": 21.7016,
+            "p95": 27.9454
+          },
+          "WallFrameMs": {
+            "mean": 25.673704627249354,
+            "p50": 25.754,
+            "p95": 32.100379999999994
+          },
+          "ManagerMs": {
+            "mean": 0.13573496143958869,
+            "p50": 0.1043,
+            "p95": 0.22965999999999998
+          }
+        },
+        {
+          "phase": 2,
+          "event": [
+            "Schedule_Cadence"
+          ],
+          "frames": 376,
+          "counts": [
+            [
+              1,
+              8,
+              89,
+              6
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 20.508230585106382,
+            "p50": 21.43535,
+            "p95": 28.3357
+          },
+          "WallFrameMs": {
+            "mean": 26.608013297872343,
+            "p50": 27.358800000000002,
+            "p95": 32.86935
+          },
+          "ManagerMs": {
+            "mean": 0.11293989361702128,
+            "p50": 0.08335000000000001,
+            "p95": 0.21745
+          }
+        },
+        {
+          "phase": 3,
+          "event": [
+            "Schedule_EveryFrame"
+          ],
+          "frames": 384,
+          "counts": [
+            [
+              1,
+              8,
+              89,
+              6
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 21.47344765625,
+            "p50": 22.1699,
+            "p95": 28.204765
+          },
+          "WallFrameMs": {
+            "mean": 26.039904427083332,
+            "p50": 26.3433,
+            "p95": 32.06934
+          },
+          "ManagerMs": {
+            "mean": 0.13190911458333332,
+            "p50": 0.10805000000000001,
+            "p95": 0.2201
+          }
+        },
+        {
+          "phase": 4,
+          "event": [
+            "Schedule_Cadence"
+          ],
+          "frames": 400,
+          "counts": [
+            [
+              1,
+              8,
+              89,
+              6
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 20.526962750000003,
+            "p50": 20.37075,
+            "p95": 27.559485
+          },
+          "WallFrameMs": {
+            "mean": 25.00667375,
+            "p50": 25.465400000000002,
+            "p95": 31.12526
+          },
+          "ManagerMs": {
+            "mean": 0.1085425,
+            "p50": 0.0752,
+            "p95": 0.21394499999999997
+          }
+        },
+        {
+          "phase": 5,
+          "event": [
+            "Schedule_EveryFrame"
+          ],
+          "frames": 391,
+          "counts": [
+            [
+              1,
+              8,
+              89,
+              6
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 21.122967774936058,
+            "p50": 21.7933,
+            "p95": 28.356450000000002
+          },
+          "WallFrameMs": {
+            "mean": 25.59152659846547,
+            "p50": 26.1726,
+            "p95": 32.8199
+          },
+          "ManagerMs": {
+            "mean": 0.1462780051150895,
+            "p50": 0.1126,
+            "p95": 0.257
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "pair": 1,
+          "gpu_ms_saved": -0.4827553072284694,
+          "gpu_fraction_saved": -0.02287322360445576,
+          "manager_ms_saved": 0.02871464481689738,
+          "wall_ms_saved": -0.6963845548086951
+        },
+        {
+          "pair": 2,
+          "gpu_ms_saved": 0.9652170711436163,
+          "gpu_fraction_saved": 0.04494932935758378,
+          "manager_ms_saved": 0.01896922096631204,
+          "wall_ms_saved": -0.5681088707890112
+        },
+        {
+          "pair": 3,
+          "gpu_ms_saved": 0.5960050249360549,
+          "gpu_fraction_saved": 0.028215969994673684,
+          "manager_ms_saved": 0.03773550511508951,
+          "wall_ms_saved": 0.58485284846547
+        }
+      ]
+    },
+    "environment_within": {
+      "run_dir": "Evidence\\V2\\Runs\\within\\environment_within",
+      "phases": [
+        {
+          "phase": 0,
+          "event": [
+            "Environment_Analytic"
+          ],
+          "frames": 1578,
+          "counts": [
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 3.656726996197718,
+            "p50": 3.2453,
+            "p95": 5.71474
+          },
+          "WallFrameMs": {
+            "mean": 6.33568371356147,
+            "p50": 6.5014,
+            "p95": 9.623629999999999
+          },
+          "ManagerMs": {
+            "mean": 0.01968339670468948,
+            "p50": 0.0164,
+            "p95": 0.044014999999999985
+          }
+        },
+        {
+          "phase": 1,
+          "event": [
+            "Environment_Cached"
+          ],
+          "frames": 803,
+          "counts": [
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 8.981176712328766,
+            "p50": 4.587,
+            "p95": 24.70185
+          },
+          "WallFrameMs": {
+            "mean": 12.448796762141967,
+            "p50": 7.3461,
+            "p95": 29.392409999999998
+          },
+          "ManagerMs": {
+            "mean": 0.024411581569115815,
+            "p50": 0.0177,
+            "p95": 0.059259999999999986
+          }
+        },
+        {
+          "phase": 2,
+          "event": [
+            "Environment_Analytic"
+          ],
+          "frames": 503,
+          "counts": [
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 14.766903578528826,
+            "p50": 15.1888,
+            "p95": 23.860189999999996
+          },
+          "WallFrameMs": {
+            "mean": 19.860276341948307,
+            "p50": 21.2368,
+            "p95": 30.33417
+          },
+          "ManagerMs": {
+            "mean": 0.02982683896620278,
+            "p50": 0.0191,
+            "p95": 0.06195999999999999
+          }
+        },
+        {
+          "phase": 3,
+          "event": [
+            "Environment_Cached"
+          ],
+          "frames": 480,
+          "counts": [
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 16.146745833333334,
+            "p50": 15.868,
+            "p95": 25.670219999999997
+          },
+          "WallFrameMs": {
+            "mean": 20.83004645833334,
+            "p50": 21.466900000000003,
+            "p95": 29.744024999999997
+          },
+          "ManagerMs": {
+            "mean": 0.029420208333333333,
+            "p50": 0.020249999999999997,
+            "p95": 0.061704999999999996
+          }
+        },
+        {
+          "phase": 4,
+          "event": [
+            "Environment_Analytic"
+          ],
+          "frames": 403,
+          "counts": [
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 19.054205955334986,
+            "p50": 19.386,
+            "p95": 33.683029999999995
+          },
+          "WallFrameMs": {
+            "mean": 24.83861960297767,
+            "p50": 26.9296,
+            "p95": 37.77898
+          },
+          "ManagerMs": {
+            "mean": 0.03195657568238214,
+            "p50": 0.0215,
+            "p95": 0.06945
+          }
+        },
+        {
+          "phase": 5,
+          "event": [
+            "Environment_Cached"
+          ],
+          "frames": 391,
+          "counts": [
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "sizes": [
+            [
+              "1280",
+              "720"
+            ]
+          ],
+          "GpuTimeMs": {
+            "mean": 18.2487726342711,
+            "p50": 18.0357,
+            "p95": 34.547399999999996
+          },
+          "WallFrameMs": {
+            "mean": 25.594140664961635,
+            "p50": 26.3562,
+            "p95": 41.4791
+          },
+          "ManagerMs": {
+            "mean": 0.0363230179028133,
+            "p50": 0.023,
+            "p95": 0.0884
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "pair": 1,
+          "gpu_ms_saved": -5.324449716131048,
+          "gpu_fraction_saved": -1.4560697918295338,
+          "manager_ms_saved": -0.004728184864426336,
+          "wall_ms_saved": -6.113113048580497
+        },
+        {
+          "pair": 2,
+          "gpu_ms_saved": -1.3798422548045082,
+          "gpu_fraction_saved": -0.09344154293868412,
+          "manager_ms_saved": 0.0004066306328694459,
+          "wall_ms_saved": -0.9697701163850319
+        },
+        {
+          "pair": 3,
+          "gpu_ms_saved": 0.8054333210638873,
+          "gpu_fraction_saved": 0.04227063163649569,
+          "manager_ms_saved": -0.0043664422204311645,
+          "wall_ms_saved": -0.7555210619839663
+        }
+      ]
+    }
+  },
+  "limits": "No independent GPU timestamp capture. No packaged Shipping build. Temporal or external GPU state drift can still affect adjacent phases."
+}

@@ -1,0 +1,88 @@
+{
+  "foreground_definition": "Union of RGB maxima > 8/255 in either image; display-space RGB MAE, not physical energy error.",
+  "rows": [
+    {
+      "name": "exact8",
+      "foreground_pixels": 17502,
+      "foreground_mae": 0.00010964199796400476,
+      "max_error": 0.9137254901960784,
+      "foreground_fraction_channels_over_005": 5.713632727688264e-05,
+      "pixels_any_channel_over_05": 1
+    },
+    {
+      "name": "exact4",
+      "foreground_pixels": 17501,
+      "foreground_mae": 0.004033607043182966,
+      "max_error": 0.9137254901960784,
+      "foreground_fraction_channels_over_005": 0.020170275984229474,
+      "pixels_any_channel_over_05": 29
+    },
+    {
+      "name": "relight",
+      "foreground_pixels": 16704,
+      "foreground_mae": 0.0001501734154709139,
+      "max_error": 0.4666666666666666,
+      "foreground_fraction_channels_over_005": 3.9910600255427844e-05,
+      "pixels_any_channel_over_05": 0
+    },
+    {
+      "name": "absorption",
+      "foreground_pixels": 16950,
+      "foreground_mae": 0.0001073514951703395,
+      "max_error": 0.9137254901960784,
+      "foreground_fraction_channels_over_005": 3.9331366764995083e-05,
+      "pixels_any_channel_over_05": 1
+    },
+    {
+      "name": "unseen_nearest",
+      "foreground_pixels": 21955,
+      "foreground_mae": 0.24312439437173186,
+      "max_error": 1.0,
+      "foreground_fraction_channels_over_005": 0.6041600242921127,
+      "pixels_any_channel_over_05": 8754
+    },
+    {
+      "name": "unseen_blend",
+      "foreground_pixels": 23592,
+      "foreground_mae": 0.24024239966134525,
+      "max_error": 1.0,
+      "foreground_fraction_channels_over_005": 0.6265400700802531,
+      "pixels_any_channel_over_05": 9214
+    }
+  ],
+  "data_checks": [
+    {
+      "file": "directions_0.bin",
+      "bytes": 15925248,
+      "finite": true
+    },
+    {
+      "file": "directions_1.bin",
+      "bytes": 15925248,
+      "finite": true
+    },
+    {
+      "file": "directions_2.bin",
+      "bytes": 15925248,
+      "finite": true
+    },
+    {
+      "file": "lengths_0.bin",
+      "bytes": 3981312,
+      "finite": true
+    },
+    {
+      "file": "lengths_1.bin",
+      "bytes": 3981312,
+      "finite": true
+    },
+    {
+      "file": "lengths_2.bin",
+      "bytes": 3981312,
+      "finite": true
+    }
+  ],
+  "speed_ratio": 17.862068965517242,
+  "raw_MiB": 56.953125,
+  "note": "Results are for this browser, 384x216 per method. No UE runtime tests."
+}

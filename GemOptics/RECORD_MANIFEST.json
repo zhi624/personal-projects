@@ -1,0 +1,66 @@
+{
+  "experiments/path-prebake/report.md": {
+    "bytes": 6305,
+    "sha256": "24c72d77925c97c3ac220ce648644d8ae146ad2a3a446cc6907486651a06b7db"
+  },
+  "experiments/path-prebake/results/analysis.json": {
+    "bytes": 2523,
+    "sha256": "6427584f64a68290cc3d76f5b6736cdc5ccdf2d7335f1f2367a9f6ec593b1015"
+  },
+  "experiments/path-prebake/results/browser.json": {
+    "bytes": 1950,
+    "sha256": "ab0e658124a087cc0fefed612b1ce6a52eb9d3d345cf4b03bcd2b026eef8041f"
+  },
+  "experiments/path-prebake/results/contact_sheet.png": {
+    "bytes": 315106,
+    "sha256": "63966796aeefa9f41bf0025dd308e7e58f71db90c158eaab110b0e21bf479bb1"
+  },
+  "README.md": {
+    "bytes": 2803,
+    "sha256": "7c61ed228066a3147d911af70be8c37da990983fada80e8135a8200fa73b216d"
+  },
+  "runtime-v2/imported-geometry.json": {
+    "bytes": 8482,
+    "sha256": "cf29b16d28792f85815f3216f4d2cc14d937fa1374e751958eda31003051c404"
+  },
+  "runtime-v2/numerical.json": {
+    "bytes": 749,
+    "sha256": "7a862c077d42b07ee15cb03ac055e6c7e64ebb240ccde482e9aac58816d8d647"
+  },
+  "runtime-v2/report.md": {
+    "bytes": 7713,
+    "sha256": "74891e7d34bb27fc369ef7dccb730b7850f11f73470d8daf17010627999598ea"
+  },
+  "runtime-v2/scheduler-analysis.json": {
+    "bytes": 12042,
+    "sha256": "2f2a5e61c02c85be48ab41f429ab088dd966544ed5fb2a5738d793294a549b97"
+  },
+  "runtime-v3/checks.json": {
+    "bytes": 858,
+    "sha256": "8f453c4507d14c4d814a47abf95c82f760f2ebbab3098768fb3e6584f8e2a181"
+  },
+  "runtime-v3/environment_comparison.png": {
+    "bytes": 892941,
+    "sha256": "36bc6d158ccb07c8d51d15d7eb51206e979011e589a2a4abd67d57aebe8f16b3"
+  },
+  "runtime-v3/first-attempt-checks.json": {
+    "bytes": 860,
+    "sha256": "35e1b292e67a65d2e05197208e8319b1140f87b4e61820d55adf1c9f4d313192"
+  },
+  "runtime-v3/numerical.json": {
+    "bytes": 536,
+    "sha256": "7269fdd8ba2fc62246833840961172096e3be53cc9d7b5f336c5232d8d5f6899"
+  },
+  "runtime-v3/report.md": {
+    "bytes": 5524,
+    "sha256": "f7797055ae33fb984f95b59d12593738311879aeceae77e4d6994d84555c08c7"
+  },
+  "runtime-v3/summary.json": {
+    "bytes": 2015,
+    "sha256": "53805821b1d8a9e3fc129812a9ec202146ef5938e8273a3c281641dee006b83d"
+  },
+  "runtime-v3/v2-regression.json": {
+    "bytes": 187,
+    "sha256": "9cc6c24aa126c28ac8eaff8500a7ca56ff84700d3fe10a4eb7e0976c1e019abb"
+  }
+}

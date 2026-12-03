@@ -1,0 +1,67 @@
+{
+  "functional": {
+    "checks": {
+      "fixture_ready": true,
+      "wall_blocks_direct_pickup": true,
+      "open_pickup": true,
+      "held_full_and_clear": true,
+      "moving_hold_stops_before_wall": true,
+      "held_rotation_applied": true,
+      "occupied_return_rejected": true,
+      "release_restores_transform": true,
+      "bounded_hold_queries": true,
+      "pose_key_projects": true,
+      "out_of_height_cache_hidden": true,
+      "pose_metadata_and_bounds": true,
+      "optics_change_rejects_cache": true,
+      "shared_cube_environment": true,
+      "external_environment_hides_fixed_caustic": true,
+      "scene_probe_single_capture": true,
+      "probe_excludes_gems_and_caustic_owner": true,
+      "manual_probe_refresh": true,
+      "analytic_restores_cache": true
+    },
+    "all_pass": true,
+    "max_hold_queries": 3,
+    "probe_captures": 2,
+    "shared_materials": 1
+  },
+  "v2_regression": {
+    "pickup": true,
+    "held_full": true,
+    "release_idle_tick_disabled": true,
+    "restored_flags": true,
+    "nonuniform_rejected": true,
+    "budget_ok": true,
+    "all_pass": true
+  },
+  "recorded_frames": 5410,
+  "internal_sizes": [
+    [
+      "1280",
+      "720"
+    ]
+  ],
+  "numeric": {
+    "DiamondRound": {
+      "frames": 48,
+      "finite": true,
+      "exact_keys_match_float16_atlas": true,
+      "max_float16_absolute_error": 0.00024276971817016602,
+      "withheld_relative_l1": 0.7281599627086601,
+      "raw_atlas_bytes": 6690816
+    },
+    "ParaibaPear": {
+      "frames": 48,
+      "finite": true,
+      "exact_keys_match_float16_atlas": true,
+      "max_float16_absolute_error": 0.0014581680297851562,
+      "withheld_relative_l1": 0.6747715005666342,
+      "raw_atlas_bytes": 6690816
+    },
+    "v2_map_unchanged": true
+  },
+  "dll_sha256": "e4edcdaf47f5e82c2fea778967bd002db3ed2944ca991423065aa10e2c9bd975",
+  "performance_speedup_verified": false,
+  "live_arbitrary_pose_caustic_solved": false
+}

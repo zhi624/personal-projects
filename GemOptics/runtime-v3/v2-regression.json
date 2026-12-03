@@ -1,0 +1,9 @@
+{
+  "pickup": true,
+  "held_full": true,
+  "release_idle_tick_disabled": true,
+  "restored_flags": true,
+  "nonuniform_rejected": true,
+  "budget_ok": true,
+  "all_pass": true
+}

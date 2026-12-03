@@ -1,0 +1,19 @@
+{
+  "DiamondRound": {
+    "frames": 48,
+    "finite": true,
+    "exact_keys_match_float16_atlas": true,
+    "max_float16_absolute_error": 0.00024276971817016602,
+    "withheld_relative_l1": 0.7281599627086601,
+    "raw_atlas_bytes": 6690816
+  },
+  "ParaibaPear": {
+    "frames": 48,
+    "finite": true,
+    "exact_keys_match_float16_atlas": true,
+    "max_float16_absolute_error": 0.0014581680297851562,
+    "withheld_relative_l1": 0.6747715005666342,
+    "raw_atlas_bytes": 6690816
+  },
+  "v2_map_unchanged": true
+}

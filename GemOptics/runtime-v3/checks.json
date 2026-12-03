@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "fixture_ready": true,
+    "wall_blocks_direct_pickup": true,
+    "open_pickup": true,
+    "held_full_and_clear": true,
+    "moving_hold_stops_before_wall": true,
+    "held_rotation_applied": true,
+    "occupied_return_rejected": true,
+    "release_restores_transform": true,
+    "bounded_hold_queries": true,
+    "pose_key_projects": true,
+    "out_of_height_cache_hidden": true,
+    "pose_metadata_and_bounds": true,
+    "optics_change_rejects_cache": true,
+    "shared_cube_environment": true,
+    "external_environment_hides_fixed_caustic": true,
+    "scene_probe_single_capture": true,
+    "probe_excludes_gems_and_caustic_owner": true,
+    "manual_probe_refresh": true,
+    "analytic_restores_cache": true
+  },
+  "all_pass": true,
+  "max_hold_queries": 3,
+  "probe_captures": 2,
+  "shared_materials": 1
+}
